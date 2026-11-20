@@ -94,4 +94,4 @@ const EXAMPLE_DATA: RenderData = {
   poll: { options: ["draft", "cc", "silver_age", "csp"], closed_at: null, weekly: true, votes: { cc: 3, draft: 1 } },
 };
 
-export const EXAMPLE_POST: MessageData = renderEventPost(EXAMPLE_DATA, { appUrl: "https://armorypal.vercel.app", now: EXAMPLE_NOW });
+export const EXAMPLE_POST: MessageData = renderEventPost(EXAMPLE_DATA, { appUrl: "https://armorypal.com", now: EXAMPLE_NOW });

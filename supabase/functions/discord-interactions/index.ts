@@ -32,7 +32,7 @@ function secretKey(): string {
 }
 
 const rpc = createRpc({ url: Deno.env.get("SUPABASE_URL") ?? "", secretKey: secretKey() });
-const appUrl = (Deno.env.get("ARMORYPAL_URL") ?? "https://armorypal.vercel.app").replace(/\/+$/, "");
+const appUrl = (Deno.env.get("ARMORYPAL_URL") ?? "https://armorypal.com").replace(/\/+$/, "");
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });

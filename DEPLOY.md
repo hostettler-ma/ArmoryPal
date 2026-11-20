@@ -56,7 +56,7 @@ git push origin main
 2. **Environment Variables** (Production *and* Preview), set **before** the first deploy (they're baked into the build):
    - `NEXT_PUBLIC_SUPABASE_URL` = `https://<ref>.supabase.co`
    - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` = the publishable key
-3. **Deploy**. Note the URL, e.g. `https://armorypal.vercel.app` (below: `<app-url>`).
+3. **Deploy**, then add the custom domain under **Settings → Domains** (`armorypal.com`, with `www` and `armorypal.vercel.app` redirecting to it). That domain is `<app-url>` below.
 
 ## 6. Point Supabase auth at the app
 
@@ -151,7 +151,7 @@ Use the **same Discord application** as Discord login (step 7). Adding a bot doe
 3. **Secrets file:** create `supabase/functions/.env.production` (git-ignored) from `supabase/functions/.env.example`, with:
    - the **production** App ID and Public Key (General Information),
    - the bot token,
-   - `ARMORYPAL_URL=https://armorypal.vercel.app`,
+   - `ARMORYPAL_URL=https://armorypal.com`,
    - a new random `DISCORD_WORKER_SECRET` (the file shows how to generate one).
    Then `npx supabase db push` to apply the ArmoryBot migrations (they enable `pg_net` and schedule the worker).
 4. **Push the secrets and deploy:**
