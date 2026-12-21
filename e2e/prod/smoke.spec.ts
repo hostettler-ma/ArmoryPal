@@ -35,8 +35,17 @@ test("the local dev test accounts don't exist on production", async () => {
   }
 });
 
+test("signed out, / is the landing page, with a public preview image", async ({ request }) => {
+  const res = await request.get("/", { maxRedirects: 0 });
+  expect(res.status()).toBe(200);
+  expect(await res.text()).toContain("Actually play your new Brew");
+  const image = await request.get("/opengraph-image", { maxRedirects: 0 });
+  expect(image.status()).toBe(200);
+  expect(image.headers()["content-type"]).toBe("image/png");
+});
+
 test("protected pages redirect signed-out visitors to login", async ({ request }) => {
-  for (const path of ["/", "/stores", "/me", "/notifications", "/admin"]) {
+  for (const path of ["/stores", "/me", "/notifications", "/admin"]) {
     const res = await request.get(path, { maxRedirects: 0 });
     expect([302, 303, 307, 308], path).toContain(res.status());
     expect(res.headers()["location"], path).toMatch(/\/login(\?|$)/);

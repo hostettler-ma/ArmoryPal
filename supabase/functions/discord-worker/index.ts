@@ -45,7 +45,7 @@ Deno.serve(async (req) => {
   const report = await runWorker({
     rpc: createRpc({ url: Deno.env.get("SUPABASE_URL") ?? "", secretKey: secretKey() }),
     discord: createDiscordClient({ token }),
-    appUrl: (Deno.env.get("ARMORYPAL_URL") ?? "https://armorypal.vercel.app").replace(/\/+$/, ""),
+    appUrl: (Deno.env.get("ARMORYPAL_URL") ?? "https://armorypal.com").replace(/\/+$/, ""),
     now: () => new Date(),
     sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
     deadline: Date.now() + RUN_FOR_MS,

@@ -50,6 +50,13 @@
   --store-fg: #00524e;
   --store-muted: #3d6663;
   --store-icon-fg: #ffffff;
+
+  /* The landing page's ArmoryBot band: a dark section on the light page. */
+  --band-bg: #1a1f24;
+  --band-panel: #2a323a;
+  --band-fg: #eef1f3;
+  --band-muted: #b4bdc5; /* 8.7:1 on band-bg, 6.8:1 on band-panel */
+  --band-link: #b5d948; /* links, the focus ring and the command in the band */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -85,6 +92,13 @@
     --store-fg: #e6f7f5;
     --store-muted: #8fc9c4;
     --store-icon-fg: #0f1316;
+
+    /* A deep Noyama green, so the band stays distinct from the near-black page. */
+    --band-bg: #24361a;
+    --band-panel: #324a24;
+    --band-fg: #f1f5ea;
+    --band-muted: #c3d0b6; /* 8.1:1 on band-bg, 6.1:1 on band-panel */
+    --band-link: #cde873;
   }
 }
 
@@ -117,6 +131,11 @@
   --color-store-fg: var(--store-fg);
   --color-store-muted: var(--store-muted);
   --color-store-icon-fg: var(--store-icon-fg);
+  --color-band-bg: var(--band-bg);
+  --color-band-panel: var(--band-panel);
+  --color-band-fg: var(--band-fg);
+  --color-band-muted: var(--band-muted);
+  --color-band-link: var(--band-link);
   --font-sans: var(--font-geist-sans), system-ui, sans-serif;
   --font-logo: var(--font-cinzel), serif;
 }
@@ -161,6 +180,13 @@
   --text-heading-05: 2rem; /* 32/40 bold: hero (login) */
   --text-heading-05--line-height: 2.5rem;
   --text-heading-05--font-weight: 700;
+  /* Display: the landing page's headline only. 40/44 on phones, 64/64 from md up. */
+  --text-display-01: 2.5rem;
+  --text-display-01--line-height: 2.75rem;
+  --text-display-01--font-weight: 700;
+  --text-display-02: 4rem;
+  --text-display-02--line-height: 4rem;
+  --text-display-02--font-weight: 700;
   --text-glyph: 1.5rem; /* decorative glyphs (› chevrons, ✕), line height 1 */
   --text-glyph--line-height: 1;
 
@@ -171,6 +197,9 @@
   --spacing-icon-sm: 1rem;
   --spacing-icon-md: 1.25rem;
   --spacing-icon-lg: 1.5rem;
+
+  /* Content widths: max-w-lg (the app's column) and max-w-landing (the landing page, 1120px). */
+  --container-landing: 70rem;
 
   /* Radii: controls, and containers (cards, sheets). rounded-full only for circles and pills. */
   --radius-control: 0.75rem;
@@ -311,6 +340,13 @@
   }
   .card {
     @apply rounded-container border border-border bg-surface p-4;
+  }
+  /* The landing page's dark ArmoryBot band: the focus ring switches to the band's link green. */
+  .band {
+    @apply bg-band-bg text-band-fg;
+  }
+  .band :focus-visible {
+    outline-color: var(--band-link);
   }
   /* A card holding a divided list of rows (rows bring their own vertical padding). */
   .card-list {

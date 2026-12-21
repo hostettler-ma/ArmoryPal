@@ -53,7 +53,7 @@ test("the menu reaches every section and marks where you are", async ({ newPlaye
   await expect(page).toHaveURL(/\/$/);
 });
 
-test("privacy policy, terms, the welcome page and the ArmoryBot guide are public", async ({ page }) => {
+test("privacy policy, terms, the landing page and the ArmoryBot guide are public", async ({ page }) => {
   for (const path of ["/privacy", "/terms", "/about", "/discord-bot"]) {
     const res = await page.goto(path);
     expect(res?.status(), path).toBe(200);
@@ -70,6 +70,14 @@ test("the public pages keep the app bar: a signed-out menu, or the full one when
     await expect(wordmark).toHaveCount(1);
     const colors = await wordmark.evaluate((el) => [getComputedStyle(el).color, getComputedStyle(document.body).color]);
     expect(colors[0], path).toBe(colors[1]);
+    // From md up the landing page's bar links to its sections instead of the menu.
+    if (path === "/about" && (page.viewportSize()?.width ?? 0) >= 768) {
+      const sections = page.getByRole("navigation", { name: "On this page" });
+      for (const name of ["For players", "ArmoryBot", "For stores"]) await expect(sections.getByRole("link", { name })).toBeVisible();
+      await expect(page.getByRole("button", { name: "Menu", exact: true })).toBeHidden();
+      await expect(page.getByRole("link", { name: "Sign in" })).toBeVisible();
+      continue;
+    }
     await page.getByRole("button", { name: "Menu", exact: true }).click();
     const menu = page.getByRole("dialog", { name: "Menu" });
     await expect(menu.getByRole("link", { name: "Sign in" })).toBeVisible();
@@ -92,16 +100,20 @@ test("the public pages keep the app bar: a signed-out menu, or the full one when
   }
 });
 
-test("the welcome page shows what ArmoryPal does, with pictures, signed out", async ({ page }) => {
+test("the landing page explains ArmoryPal and ArmoryBot, and links to the guide, signed out", async ({ page }) => {
   await page.goto("/about");
-  await expect(page.getByRole("heading", { level: 1, name: "Welcome to ArmoryPal" })).toBeVisible();
-  const shots = page.getByRole("main").getByRole("img");
-  await expect(shots).toHaveCount(6);
-  for (const img of await shots.all()) {
-    await img.scrollIntoViewIfNeeded();
-    await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+  await expect(page.getByRole("heading", { level: 1, name: "Actually play your new Brew" })).toBeVisible();
+  for (const name of [
+    "How to borrow cards on ArmoryPal",
+    "ArmoryBot runs the sign-up post for you",
+    "Run a store? Know who’s coming",
+    "Questions",
+  ]) {
+    await expect(page.getByRole("heading", { level: 2, name })).toBeVisible();
   }
-  await page.getByRole("link", { name: "Set up ArmoryBot ›" }).click();
+  // No pictures that need loading: the examples are drawn with the app's own components.
+  await expect(page.getByRole("main").getByRole("img")).toHaveCount(0);
+  await page.getByRole("link", { name: "Read the full guide" }).click();
   await expect(page).toHaveURL(/\/discord-bot$/);
   await expect(page.getByRole("figure")).toContainText("Going (6)"); // the example post
 });

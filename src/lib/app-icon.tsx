@@ -5,7 +5,12 @@ import { ImageResponse } from "next/og";
  * overlapping cards (borrow / bring). `padding` shrinks the art for maskable
  * icons, whose outer ~20% may be cropped by the OS.
  */
-export function appIcon(size: number, { padding = 0, rounded = true } = {}) {
+export function appIcon(size: number, opts: { padding?: number; rounded?: boolean } = {}) {
+  return new ImageResponse(appIconArt(size, opts), { width: size, height: size });
+}
+
+/** The icon as an element, for other images drawn with next/og (the link preview). */
+export function appIconArt(size: number, { padding = 0, rounded = true } = {}) {
   const art = size * (1 - padding * 2);
   const card = (left: number, top: number, rotate: number, color: string) => (
     <div
@@ -23,25 +28,22 @@ export function appIcon(size: number, { padding = 0, rounded = true } = {}) {
     />
   );
 
-  return new ImageResponse(
-    (
-      <div
-        style={{
-          width: size,
-          height: size,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          background: "#99c41e",
-          borderRadius: rounded ? size * 0.22 : 0,
-        }}
-      >
-        <div style={{ position: "relative", width: art, height: art, display: "flex" }}>
-          {card(0.2, 0.24, -12, "#00a59e")}
-          {card(0.44, 0.24, 10, "#ffffff")}
-        </div>
+  return (
+    <div
+      style={{
+        width: size,
+        height: size,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        background: "#99c41e",
+        borderRadius: rounded ? size * 0.22 : 0,
+      }}
+    >
+      <div style={{ position: "relative", width: art, height: art, display: "flex" }}>
+        {card(0.2, 0.24, -12, "#00a59e")}
+        {card(0.44, 0.24, 10, "#ffffff")}
       </div>
-    ),
-    { width: size, height: size },
+    </div>
   );
 }

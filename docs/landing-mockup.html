@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ArmoryPal landing page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;family=Cinzel:wght@700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4a6800}a:hover{color:#334800}
+.ap button,.ap summary{cursor:pointer}
+.ap :focus-visible{outline:2px solid #4a6800;outline-offset:2px}
+.ap .band :focus-visible{outline-color:#b5d948}
+@media (max-width:720px){
+.ap .navlink{display:none}
+.ap .h1{font-size:40px!important;line-height:44px!important}
+.ap .stage{padding:16px!important;gap:16px!important}
+.ap .sec{padding-top:64px!important}
+.ap .band{padding:48px 16px!important}
+.ap .cta{width:100%}
+}
+</style>
+</helmet>
+<div class="ap" style="background: #f3f5f6; color: #1a1f24; font-family: Geist, system-ui, sans-serif; font-size: 16px; line-height: 24px">
+
+<header style="border-bottom: 1px solid #d2d7da">
+<div style="max-width: 1120px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 24px">
+<a href="#top" style="display: flex; align-items: center; gap: 8px; color: #1a1f24; text-decoration: none; font-family: Cinzel, serif; font-weight: 700; font-size: 20px; line-height: 28px; letter-spacing: 0.025em; margin-right: auto; min-height: 48px">
+<svg aria-hidden="true" width="28" height="28" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#99c41e"></rect><rect x="13" y="15" width="23" height="32" rx="3" fill="#00a59e" stroke="#1f2a00" stroke-width="2" transform="rotate(-12 24 31)"></rect><rect x="28" y="15" width="23" height="32" rx="3" fill="#ffffff" stroke="#1f2a00" stroke-width="2" transform="rotate(10 40 31)"></rect></svg>
+ArmoryPal</a>
+<a class="navlink" href="#borrow" style="color: #1a1f24; text-decoration: none; font-size: 14px; font-weight: 500">For players</a>
+<a class="navlink" href="#bot" style="color: #1a1f24; text-decoration: none; font-size: 14px; font-weight: 500">ArmoryBot</a>
+<a class="navlink" href="#stores" style="color: #1a1f24; text-decoration: none; font-size: 14px; font-weight: 500">For stores</a>
+<a href="#top" style="display: flex; align-items: center; height: 44px; padding: 0 16px; border: 1px solid #d2d7da; border-radius: 999px; background: #ffffff; color: #1a1f24; text-decoration: none; font-size: 14px; font-weight: 600">Sign in</a>
+</div>
+</header>
+
+<main id="top" style="max-width: 1120px; margin: 0 auto; padding: 0 16px">
+
+<section style="padding-top: 64px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px 64px">
+<h1 class="h1" style="margin: 0; flex: 1 1 340px; font-size: 64px; line-height: 64px; font-weight: 700; letter-spacing: -0.025em; text-wrap: balance">Actually play your new Brew</h1>
+<div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0; font-size: 18px; line-height: 28px; color: #5b6670">Missing a few cards for this week’s Flesh and Blood Armory? Ask on ArmoryPal, and someone who’s going brings them. ArmoryBot does the sign-ups in your store’s Discord.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a class="cta" href="#top" style="box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 12px; background: #99c41e; color: #1f2a00; font-weight: 600; text-decoration: none">Find your store</a>
+<a class="cta" href="#bot" style="box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 12px; border: 2px solid #c9e0b8; background: #ffffff; color: #1a1f24; font-weight: 600; text-decoration: none">Add ArmoryBot to Discord</a>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: #5b6670">Free. Sign in with Discord or Google.</p>
+</div>
+</section>
+
+<section aria-label="Try it: one sign-up list in Discord and in the app" style="padding-top: 48px">
+<div class="stage" style="background: #99c41e; border-radius: 16px; padding: 40px; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: 40px">
+
+<div style="flex: 1.35 1 300px; min-width: 0; max-width: 560px">
+<p style="margin: 0 0 12px; font-weight: 600; color: #1f2a00">In your store’s Discord</p>
+<div style="background: #ffffff; border-radius: 16px; padding: 16px">
+<div style="display: flex; align-items: center; gap: 8px; padding-bottom: 8px">
+<svg aria-hidden="true" width="28" height="28" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#99c41e"></circle><rect x="14" y="17" width="21" height="29" rx="3" fill="#00a59e" stroke="#1f2a00" stroke-width="2" transform="rotate(-12 24 31)"></rect><rect x="29" y="17" width="21" height="29" rx="3" fill="#ffffff" stroke="#1f2a00" stroke-width="2" transform="rotate(10 40 31)"></rect></svg>
+<span style="font-size: 14px; font-weight: 600">ArmoryBot</span>
+<span style="background: #d9de00; border-radius: 6px; padding: 0 6px; font-size: 12px; line-height: 18px; font-weight: 600">APP</span>
+</div>
+<div style="border: 1px solid #d2d7da; border-left: 4px solid #99c41e; border-radius: 12px; background: #f3f5f6; padding: 12px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 14px; line-height: 18px; font-weight: 500">Dragonfire Games · Springfield, IL</div>
+<div style="font-weight: 600; color: #4a6800">Thursday Armory</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 12px; font-size: 13px; line-height: 18px; color: #5b6670">
+<div><b style="color: #1a1f24; font-weight: 600">📅 Date</b><br>November 26</div>
+<div><b style="color: #1a1f24; font-weight: 600">⏰ Time</b><br>6:30 PM</div>
+<div><b style="color: #1a1f24; font-weight: 600">⏳ Starts</b><br>in 2 days</div>
+<div><b style="color: #1a1f24; font-weight: 600">👥 Going</b><br>{{count}}</div>
+<div style="grid-column: span 2"><b style="color: #1a1f24; font-weight: 600">🏷️ Format</b><br>Classic Constructed</div>
+</div>
+<div>
+<div style="font-size: 14px; font-weight: 600">Going ({{count}})</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 12px; font-size: 13px; line-height: 20px; color: #5b6670; min-height: 60px; align-items: start">
+<sc-for list="{{columns}}" as="col" hint-placeholder-count="3">
+<div><sc-for list="{{col.people}}" as="p" hint-placeholder-count="2"><div style="{{p.style}}">{{p.line}}</div></sc-for></div>
+</sc-for>
+</div>
+</div>
+<div style="font-size: 13px; line-height: 20px; color: #5b6670">
+<div style="font-size: 14px; font-weight: 600; color: #1a1f24">Open requests (2)</div>
+<div>🔴 · 2× Snatch (Red) · Jordan</div>
+<div>🔴 · 2× Pummel (Red) · Casey</div>
+</div>
+<div style="font-size: 12px; line-height: 16px; color: #5b6670">ArmoryPal · updates live</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 12px">
+<button type="button" onClick="{{joinDiscord}}" style="min-height: 44px; padding: 0 20px; border: 0; border-radius: 12px; background: #99c41e; color: #1f2a00; font: 600 14px/18px Geist, system-ui, sans-serif">Going</button>
+<button type="button" onClick="{{leave}}" style="min-height: 44px; padding: 0 16px; border: 2px solid #cc0010; border-radius: 12px; background: #ffffff; color: #cc0010; font: 600 14px/18px Geist, system-ui, sans-serif">Not going</button>
+</div>
+</div>
+<p aria-live="polite" style="margin: 16px 0 0; min-height: 48px; font-weight: 500; color: #1f2a00; text-wrap: balance">{{caption}}</p>
+</div>
+
+<div style="flex: 1 1 280px; min-width: 0; max-width: 380px">
+<p style="margin: 0 0 12px; font-weight: 600; color: #1f2a00">In ArmoryPal</p>
+<div style="background: #f3f5f6; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div>
+<div style="font-size: 24px; line-height: 32px; font-weight: 700">Thursday Armory</div>
+<div style="font-weight: 600">Thu, Nov 26 · 6:30 PM</div>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; border: 1px solid #a6dcd9; background: #e0f4f2; border-radius: 12px; padding: 10px 12px; color: #00524e; font-weight: 600">
+<span style="display: flex; width: 32px; height: 32px; border-radius: 8px; background: #00a59e; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"><path d="M4 10v10h16V10M3 9l2-5h14l2 5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0Z"></path></svg></span>
+Dragonfire Games</div>
+<sc-if value="{{out}}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{joinApp}}" style="min-height: 48px; border: 0; border-radius: 12px; background: #99c41e; color: #1f2a00; font: 600 16px/22px Geist, system-ui, sans-serif">I’m going</button>
+</sc-if>
+<sc-if value="{{inside}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{leave}}" style="min-height: 48px; border: 0; border-radius: 12px; background: #d9de00; color: #1a1f24; font: 600 16px/22px Geist, system-ui, sans-serif">You’re going</button>
+</sc-if>
+<div style="font-weight: 600">Going ({{count}})</div>
+<ul style="list-style: none; margin: 0; padding: 0 16px; background: #ffffff; border: 1px solid #d2d7da; border-radius: 16px">
+<sc-for list="{{list}}" as="p" hint-placeholder-count="4">
+<li style="{{p.row}}"><span>{{p.name}}</span><span style="margin-left: auto; font-size: 13px; color: #5b6670">{{p.note}}</span></li>
+</sc-for>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="borrow" style="padding-top: 96px">
+<h2 style="margin: 0 0 12px; font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.015em">How to borrow cards on ArmoryPal</h2>
+<p style="margin: 0 0 40px; max-width: 620px; color: #5b6670">Only players going to the event can ask or offer, so whoever says they’ll bring it will be in the room.</p>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px 32px">
+
+<li style="display: flex; flex-direction: column; gap: 16px">
+<div style="background: #ffffff; border: 1px solid #d2d7da; border-radius: 16px; padding: 16px; min-height: 132px; box-sizing: border-box">
+<div style="display: flex; align-items: flex-start; gap: 12px"><span style="width: 12px; height: 12px; margin-top: 5px; border-radius: 50%; background: #e60012; flex: none"></span><div style="flex: 1"><div style="font-weight: 600">Snatch (Red)</div><div style="font-size: 14px; color: #5b6670">for Jordan</div></div><span style="background: #fde4d7; color: #8f3007; border-radius: 999px; padding: 2px 8px; font-size: 12px; line-height: 16px; font-weight: 600">Need 2</span></div>
+<div style="display: flex; justify-content: flex-end; padding-top: 12px"><span style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 12px; background: #99c41e; color: #1f2a00; font-size: 14px; font-weight: 600">I’ll bring it</span></div>
+</div>
+<div><h3 style="margin: 0 0 4px; font-size: 20px; line-height: 28px; font-weight: 600">Jordan is two cards short</h3><p style="margin: 0; color: #5b6670">Jordan adds Snatch to the event, or pastes a whole list at once. Everyone going sees what’s needed.</p></div>
+</li>
+
+<li style="display: flex; flex-direction: column; gap: 16px">
+<div style="background: #ffffff; border: 1px solid #d2d7da; border-radius: 16px; padding: 16px; min-height: 132px; box-sizing: border-box">
+<div style="display: flex; align-items: flex-start; gap: 12px"><span style="width: 12px; height: 12px; margin-top: 5px; border-radius: 50%; background: #e60012; flex: none"></span><div style="flex: 1"><div style="font-weight: 600">Snatch (Red)</div><div style="font-size: 14px; color: #5b6670">for Jordan</div></div><span style="background: #c9e0b8; color: #2f4a0b; border-radius: 999px; padding: 2px 8px; font-size: 12px; line-height: 16px; font-weight: 600">Covered · 2</span></div>
+<div style="display: flex; justify-content: flex-end; padding-top: 12px"><span style="display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 12px; border: 2px solid #c9e0b8; font-size: 14px; font-weight: 600">Bringing 2</span></div>
+</div>
+<div><h3 style="margin: 0 0 4px; font-size: 20px; line-height: 28px; font-weight: 600">Alex has two spare</h3><p style="margin: 0; color: #5b6670">Alex taps “I’ll bring it”. The request shows as covered right away, so nobody else packs the same cards.</p></div>
+</li>
+
+<li style="display: flex; flex-direction: column; gap: 16px">
+<div style="background: #ffffff; border: 1px solid #d2d7da; border-radius: 16px; padding: 16px; min-height: 132px; box-sizing: border-box">
+<div style="font-weight: 600; padding-bottom: 8px">Cards I’m bringing</div>
+<div style="display: flex; align-items: center; gap: 12px; min-height: 48px; border-top: 1px solid #d2d7da"><span style="width: 12px; height: 12px; border-radius: 50%; background: #e60012; flex: none"></span><span style="flex: 1">2× Snatch (Red)</span><span style="font-size: 14px; color: #5b6670">for Jordan</span></div>
+</div>
+<div><h3 style="margin: 0 0 4px; font-size: 20px; line-height: 28px; font-weight: 600">Thursday, Alex packs</h3><p style="margin: 0; color: #5b6670">The checklist says what to bring and who it’s for. If Alex can’t make it, Jordan gets a notification.</p></div>
+</li>
+</ol>
+</section>
+</main>
+
+<section id="bot" class="band" style="margin-top: 96px; background: #1a1f24; color: #eef1f3; padding: 80px 16px">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px 80px">
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.015em; text-wrap: balance">ArmoryBot runs the sign-up post for you</h2>
+<p style="margin: 0; color: #b4bdc5">Before each Armory, it posts the event in the channel you pick and keeps that post up to date. You choose the day and time.</p>
+<dl style="margin: 0; display: flex; flex-direction: column; gap: 16px">
+<div><dt style="font-weight: 600">No account needed to sign up</dt><dd style="margin: 0; color: #b4bdc5">Anyone in the channel can tap Going. Only asking for cards takes a free account.</dd></div>
+<div><dt style="font-weight: 600">Updates within seconds</dt><dd style="margin: 0; color: #b4bdc5">New sign-ups, card requests, votes, and moved or cancelled events.</dd></div>
+<div><dt style="font-weight: 600">Doesn’t read your messages</dt><dd style="margin: 0; color: #b4bdc5">It only posts, edits its own posts and answers its commands.</dd></div>
+</dl>
+</div>
+<div style="flex: 1 1 320px">
+<div style="background: #2a323a; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 24px">
+<h3 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">Set it up in three steps</h3>
+<ol style="margin: 0; padding: 0 0 0 24px; display: flex; flex-direction: column; gap: 20px">
+<li style="padding-left: 8px"><b style="font-weight: 600">Add the bot</b><br><span style="color: #c3cbd2">You need Manage Server in your Discord.</span></li>
+<li style="padding-left: 8px"><b style="font-weight: 600">Link your store</b><br><span style="color: #c3cbd2">In the channel for event posts, type:</span><br><code style="display: inline-block; margin-top: 8px; padding: 8px 12px; border-radius: 8px; background: #12171b; font-family: 'Geist Mono', monospace; font-size: 14px; line-height: 20px"><span style="color: #b5d948">/armory link-store</span> Dragonfire Games</code></li>
+<li style="padding-left: 8px"><b style="font-weight: 600">Tell your players</b><br><span style="color: #c3cbd2">The next Armory posts itself.</span></li>
+</ol>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
+<a class="cta" href="https://www.armorypal.com/discord-bot" style="box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 12px; background: #99c41e; color: #1f2a00; font-weight: 600; text-decoration: none">Add ArmoryBot to Discord</a>
+<a href="https://www.armorypal.com/discord-bot" style="display: inline-flex; align-items: center; min-height: 44px; color: #b5d948; font-size: 14px; font-weight: 500">Read the full guide</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<div style="max-width: 1120px; margin: 0 auto; padding: 0 16px">
+<section class="sec" id="stores" style="padding-top: 96px; display: flex; flex-wrap: wrap-reverse; align-items: center; gap: 40px 80px">
+<div style="flex: 1 1 320px; background: #e0f4f2; border-radius: 16px; padding: 24px; box-sizing: border-box">
+<div style="display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 12px; color: #00524e"><b style="font-weight: 600; font-size: 20px; line-height: 28px">Dragonfire Games</b><span style="font-size: 14px">Upcoming</span></div>
+<ul style="list-style: none; margin: 0; padding: 0 16px; background: #ffffff; border-radius: 12px">
+<li style="display: flex; align-items: center; gap: 12px; padding: 12px 0"><div style="flex: 1"><div style="font-weight: 600">Thursday Armory</div><div style="font-size: 14px; line-height: 20px; color: #5b6670">Thu, Nov 26 · Classic Constructed</div></div><span style="font-size: 14px; color: #5b6670">6 going</span></li>
+<li style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid #d2d7da"><div style="flex: 1"><div style="font-weight: 600">Thursday Armory</div><div style="font-size: 14px; line-height: 20px; color: #5b6670">Thu, Dec 3 · Players are voting</div></div><span style="font-size: 14px; color: #5b6670">2 going</span></li>
+<li style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid #d2d7da"><div style="flex: 1"><div style="font-weight: 600">Draft night</div><div style="font-size: 14px; line-height: 20px; color: #5b6670">Sat, Dec 5 · One-off event</div></div><span style="font-size: 14px; color: #5b6670">4 going</span></li>
+</ul>
+</div>
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
+<h2 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.015em">Run a store? Know who’s coming</h2>
+<p style="margin: 0; color: #5b6670">Your weekly Armory is created for you. See how many are going before the night, let players vote on the format, and move or cancel an event from your phone. Players get told, and the Discord post changes too.</p>
+<p style="margin: 0; color: #5b6670">Add one-off events, and link GEM and tickets where players already look.</p>
+
+</div>
+</section>
+
+<section class="sec" style="padding-top: 96px; display: flex; flex-wrap: wrap; gap: 24px 80px">
+<h2 style="margin: 0; flex: 1 1 240px; font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.015em">Questions</h2>
+<div style="flex: 2.4 1 320px; border-top: 1px solid #d2d7da">
+<details open="" style="border-bottom: 1px solid #d2d7da"><summary style="padding: 16px 0; font-weight: 600">What’s an Armory?</summary><p style="margin: 0; padding: 0 0 16px; color: #5b6670">The casual weekly Flesh and Blood event many stores run.</p></details>
+<details style="border-bottom: 1px solid #d2d7da"><summary style="padding: 16px 0; font-weight: 600">Is it free?</summary><p style="margin: 0; padding: 0 0 16px; color: #5b6670">Yes, both ArmoryPal and ArmoryBot, for players and stores.</p></details>
+<details style="border-bottom: 1px solid #d2d7da"><summary style="padding: 16px 0; font-weight: 600">Do I need an account?</summary><p style="margin: 0; padding: 0 0 16px; color: #5b6670">Not to tap Going in Discord. To use the app, ask for cards or bring some, sign in with Discord or Google.</p></details>
+<details style="border-bottom: 1px solid #d2d7da"><summary style="padding: 16px 0; font-weight: 600">My store isn’t listed. What now?</summary><p style="margin: 0; padding: 0 0 16px; color: #5b6670">Email its name, city and Armory night to mhostettler94@gmail.com.</p></details>
+<details style="border-bottom: 1px solid #d2d7da"><summary style="padding: 16px 0; font-weight: 600">Is there an app to install?</summary><p style="margin: 0; padding: 0 0 16px; color: #5b6670">It runs in your browser. Use Add to Home Screen on iPhone or Install on Android to open it like any other app.</p></details>
+<details style="border-bottom: 1px solid #d2d7da"><summary style="padding: 16px 0; font-weight: 600">Is this an official Flesh and Blood app?</summary><p style="margin: 0; padding: 0 0 16px; color: #5b6670">No. It’s a fan project, not affiliated with Legend Story Studios.</p></details>
+</div>
+</section>
+
+<section class="sec" style="padding: 96px 0 64px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
+<h2 style="margin: 0; flex: 1 1 320px; font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.015em">See who’s going this week</h2>
+<a class="cta" href="#top" style="box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 12px; background: #99c41e; color: #1f2a00; font-weight: 600; text-decoration: none">Find your store</a>
+</section>
+
+<footer style="border-top: 1px solid #d2d7da; padding: 16px 0 32px; font-size: 13px; line-height: 20px; color: #5b6670">
+<p style="margin: 0 0 4px; max-width: 760px">ArmoryPal is an unofficial, community-made fan project. It is not affiliated with, endorsed, sponsored, or approved by Legend Story Studios. Flesh and Blood™ and its card names are property of Legend Story Studios.</p>
+<p style="margin: 0">Card data from the-fab-cube/flesh-and-blood-cards · <a href="https://www.armorypal.com/privacy">Privacy policy</a> · <a href="https://www.armorypal.com/terms">Terms of service</a></p>
+</footer>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":3366}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { via: null }; }
+renderVals() {
+const via = this.state.via;
+const people = [['Riley',0],['Sam',0],['Alex',0],['Jordan',1],['Casey',1],['Morgan',0]].map(([name, req]) => ({ name, req }));
+if (via) people.push({ name: 'You', req: 0, me: true });
+const per = Math.ceil(people.length / 3);
+const lines = people.map((p, i) => ({ line: (i + 1) + '. ' + p.name + (p.req ? ' · ' + p.req + ' req' : ''), style: p.me ? { color: '#1a1f24', fontWeight: 600 } : {} }));
+const row = (first, me) => ({ display: 'flex', alignItems: 'center', gap: '8px', minHeight: '40px', borderTop: first ? 'none' : '1px solid #d2d7da', fontWeight: me ? 600 : 400 });
+return {
+count: people.length, out: !via, inside: !!via,
+columns: [0, 1, 2].map((c) => ({ people: lines.slice(c * per, (c + 1) * per) })),
+list: people.map((p, i) => ({ name: p.name, note: p.me ? (via === 'discord' ? 'via Discord' : '') : (p.req ? '1 request' : ''), row: row(i === 0, p.me) })),
+caption: via === 'discord' ? 'You tapped Going in Discord, and the app has you on the list.' : via === 'app' ? 'You signed up in the app, and the Discord post has you on the list.' : 'Try it: tap Going on either side and watch the other one.',
+joinDiscord: () => { if (!this.state.via) this.setState({ via: 'discord' }); },
+joinApp: () => this.setState({ via: 'app' }),
+leave: () => this.setState({ via: null })
+};
+}
+}
+</script>
+</body>
+</html>

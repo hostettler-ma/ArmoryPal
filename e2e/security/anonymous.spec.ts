@@ -2,8 +2,8 @@ import { expect, test } from "../support/fixtures";
 import { E2E_STORE_ID, localEnv } from "../support/env";
 import { expectAnonLockedOut } from "../support/lockdown";
 
+// "/" isn't here: signed out it's the landing page (checked below).
 const PROTECTED_PAGES = [
-  "/",
   "/stores",
   `/stores/${E2E_STORE_ID}`,
   `/stores/${E2E_STORE_ID}/history`,
@@ -21,6 +21,33 @@ test("every page except login needs a session", async ({ page }) => {
     const res = await page.request.get(path, { maxRedirects: 0 });
     expect([302, 303, 307, 308], `${path} should redirect`).toContain(res.status());
     expect(res.headers()["location"], path).toMatch(/\/login(\?|$)/);
+  }
+});
+
+test("signed out, / is the public landing page, but a server action on / still needs a session", async ({ page }) => {
+  for (const method of ["GET", "HEAD"] as const) {
+    const res = await page.request.fetch("/", { method, maxRedirects: 0 });
+    expect(res.status(), method).toBe(200);
+  }
+  expect(await (await page.request.get("/")).text()).toContain("Actually play your new Brew");
+
+  // Only plain page loads get the landing page: a server action posted to / is redirected.
+  const action = await page.request.post("/", { headers: { "Next-Action": "0000" }, maxRedirects: 0 });
+  expect([302, 303, 307, 308]).toContain(action.status());
+  expect(action.headers()["location"]).toMatch(/\/login(\?|$)/);
+});
+
+test("the link-preview images are public, for Discord and other link previews", async ({ page }) => {
+  await page.goto("/");
+  for (const name of ["og:image", "twitter:image"]) {
+    const attr = name.startsWith("og:") ? "property" : "name";
+    const url = await page.locator(`meta[${attr}="${name}"]`).getAttribute("content");
+    expect(url, name).toBeTruthy();
+    // Absolute on the live site (metadataBase); fetch the same path from this server.
+    const { pathname, search } = new URL(url!);
+    const res = await page.request.get(pathname + search, { maxRedirects: 0 });
+    expect(res.status(), name).toBe(200);
+    expect(res.headers()["content-type"], name).toBe("image/png");
   }
 });
 

@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { LANDING_PATH, showsLanding } from "../landing";
 import type { Database } from "./database.types";
 import { supabaseKey, supabaseUrl } from "./env";
 
@@ -46,6 +47,16 @@ export async function updateSession(request: NextRequest) {
 
   const path = request.nextUrl.pathname;
   const isPublic = PUBLIC_PATHS.some((p) => path === p || path.startsWith(`${p}/`));
+
+  // Signed out, "/" shows the landing page at the same URL. Copy the cookies from `response`,
+  // or a session refreshed or cleared above would be lost.
+  if (!user && showsLanding(path, request.method, request.headers)) {
+    const url = request.nextUrl.clone();
+    url.pathname = LANDING_PATH;
+    const rewrite = NextResponse.rewrite(url, { request });
+    response.cookies.getAll().forEach((cookie) => rewrite.cookies.set(cookie));
+    return rewrite;
+  }
 
   if (!user && !isPublic) {
     const url = request.nextUrl.clone();

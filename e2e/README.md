@@ -40,19 +40,8 @@ npx tsx e2e/support/prod-grants.mts | docker exec -i supabase_db_ArmoryPal psql 
 Live-site smoke checks:
 
 ```powershell
-$env:E2E_TARGET="prod"; $env:PROD_BASE_URL="https://armorypal.vercel.app"; npx playwright test; Remove-Item Env:E2E_TARGET
+$env:E2E_TARGET="prod"; $env:PROD_BASE_URL="https://armorypal.com"; npx playwright test; Remove-Item Env:E2E_TARGET
 ```
-
-## Screenshots for the welcome page
-
-`e2e/tour/screenshots.spec.ts` isn't a test: it sets up a made-up store ("Dragonfire Games") with players and
-requests, and saves phone screenshots to `public/tour/` for `/about`. It runs only through its own config, never in CI:
-
-```powershell
-npm run tour:screenshots
-```
-
-It needs local Supabase with the real card catalog (`npx tsx scripts/import-cards.mts`). Review the images, then commit them.
 
 ## Writing tests
 

@@ -1,3 +1,4 @@
+import { PageColumn } from "@/components/page-column";
 import { AppBar } from "@/components/app-bar";
 import { getOwnedStoreIds, requireProfile } from "@/lib/auth";
 
@@ -6,7 +7,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const { supabase, user, profile } = await requireProfile();
   const owned = await getOwnedStoreIds();
   return (
-    <>
+    <PageColumn>
       <AppBar
         supabase={supabase}
         userId={user.id}
@@ -15,6 +16,6 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         managesStores={owned.length > 0}
       />
       {children}
-    </>
+    </PageColumn>
   );
 }

@@ -50,7 +50,7 @@ export function StoreLink({
   );
 }
 
-function StorefrontIcon() {
+export function StorefrontIcon() {
   return (
     <svg aria-hidden viewBox="0 0 24 24" className="size-icon-md fill-none stroke-current" strokeWidth={2}>
       <path d="M3 9l1.5-5h15L21 9" strokeLinejoin="round" />

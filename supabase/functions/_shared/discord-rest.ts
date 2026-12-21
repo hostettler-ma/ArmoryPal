@@ -85,7 +85,7 @@ export function createDiscordClient(opts: {
             headers: {
               Authorization: `Bot ${opts.token}`,
               "Content-Type": "application/json",
-              "User-Agent": "DiscordBot (https://armorypal.vercel.app, 1.0)",
+              "User-Agent": "DiscordBot (https://armorypal.com, 1.0)",
             },
             body: body === undefined ? undefined : JSON.stringify(body),
           });
