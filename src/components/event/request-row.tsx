@@ -1,25 +1,9 @@
+import { CoverageChip } from "@/components/coverage-chip";
 import { PitchDot } from "@/components/pitch-dot";
 import { cardLabel, formatSetIds } from "@/lib/cards";
 import type { RequestView } from "@/lib/request-view";
-import type { Coverage } from "@/lib/rules";
 import { CancelRequestButton, EditRequestButton } from "./edit-request-sheet";
 import { PledgeButton } from "./pledge-sheet";
-
-const CHIP: Record<Coverage, string> = {
-  open: "bg-chip-open-bg text-chip-open-fg",
-  partial: "bg-chip-partial-bg text-chip-partial-fg",
-  covered: "bg-chip-covered-bg text-chip-covered-fg",
-};
-
-export function CoverageChip({ request }: { request: RequestView }) {
-  const text =
-    request.coverage === "open"
-      ? `Need ${request.quantity}`
-      : request.coverage === "partial"
-        ? `${request.pledged} of ${request.quantity} coming`
-        : `Covered · ${request.quantity}`;
-  return <span className={`rounded-full px-2 py-0.5 text-tag whitespace-nowrap ${CHIP[request.coverage]}`}>{text}</span>;
-}
 
 /**
  * One request. `mode="bring"` is the shared bring list; `mode="mine"` shows

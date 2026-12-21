@@ -24,7 +24,7 @@ export function AppBar({
   return (
     <BarShell wide={wide} menu={<NavMenu isAdmin={isAdmin} managesStores={managesStores} />}>
       <NotificationBell supabase={supabase} userId={userId} />
-      <Link href="/me" className={CHIP}>
+      <Link href="/me" className={chip(wide)}>
         <span className="truncate">{displayName}</span>
       </Link>
     </BarShell>
@@ -47,25 +47,26 @@ export function PublicAppBar({ wide = false }: { wide?: boolean }) {
           ))}
         </nav>
       )}
-      <Link href="/login" className={CHIP}>
+      <Link href="/login" className={chip(wide)}>
         Sign in
       </Link>
     </BarShell>
   );
 }
 
-const CHIP =
-  "interactive flex h-control-md max-w-32 min-w-control-md items-center justify-center rounded-full border border-border bg-surface px-3 text-heading-01";
+/** Sign in / profile chip: 40px in the app's bar, 48px in the landing page's (its tap targets are all 44+). */
+const chip = (wide: boolean) =>
+  `interactive flex ${wide ? "h-control-lg" : "h-control-md"} max-w-32 min-w-control-md items-center justify-center rounded-full border border-border bg-surface px-3 text-heading-01`;
 
 /** The landing page's sections (ids in src/app/(landing)/about/page.tsx). */
 const LANDING_SECTIONS = [
-  { href: "#players", label: "For players" },
-  { href: "#armorybot", label: "ArmoryBot" },
+  { href: "#borrow", label: "For players" },
+  { href: "#bot", label: "ArmoryBot" },
   { href: "#stores", label: "For stores" },
 ];
 
 const SECTION_LINK =
-  "interactive flex min-h-control-lg items-center rounded-control px-3 text-label text-muted hover:text-foreground";
+  "interactive flex min-h-control-lg items-center rounded-control px-3 text-label text-foreground";
 
 /**
  * Menu, the ArmoryPal wordmark (→ Home), then the right-hand items.
