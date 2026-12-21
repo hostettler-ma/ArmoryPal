@@ -12,6 +12,8 @@ import requestsShot from "../../../../public/tour/requests.png";
 export const metadata: Metadata = {
   title: "Welcome to ArmoryPal",
   description: "Borrow and bring Flesh and Blood cards for your store's weekly Armory.",
+  // Signed-out visitors see this page at "/" (the middleware rewrites it).
+  alternates: { canonical: "/" },
 };
 
 // Screenshots come from e2e/tour/screenshots.spec.ts (npm run tour:screenshots), with a made-up store and players.
