@@ -11,3 +11,6 @@ export const LANDING_PATH = "/about";
 export function showsLanding(path: string, method: string, headers: Pick<Headers, "has">): boolean {
   return path === "/" && (method === "GET" || method === "HEAD") && !headers.has("next-action");
 }
+
+/** The landing page's headline, also drawn on the link-preview image. */
+export const LANDING_HEADLINE = "Actually play your new Brew";
