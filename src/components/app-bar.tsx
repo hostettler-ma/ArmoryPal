@@ -90,8 +90,9 @@ function BarShell({
   const items = (
     <>
       {menuBelowMdOnly ? <div className="md:hidden">{menu}</div> : menu}
-      <Link href="/" className="wordmark min-w-0 flex-1 truncate px-1">
-        ArmoryPal
+      {/* In the wide bar the wordmark is a 48px target too (the landing page's targets are all 44+). */}
+      <Link href="/" className={`wordmark min-w-0 flex-1 truncate px-1 ${wide ? "flex min-h-control-lg items-center" : ""}`}>
+        <span className="truncate">ArmoryPal</span>
       </Link>
       {children}
     </>

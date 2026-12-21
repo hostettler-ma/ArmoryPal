@@ -95,3 +95,68 @@ const EXAMPLE_DATA: RenderData = {
 };
 
 export const EXAMPLE_POST: MessageData = renderEventPost(EXAMPLE_DATA, { appUrl: "https://armorypal.com", now: EXAMPLE_NOW });
+
+/*
+ * The landing page's sync demo (<SyncDemo>): one example event shown as the ArmoryBot post and
+ * as the app's event page, driven by one piece of state: whether "You" are going, and where you
+ * said so. Same store, date and fixed `now` as EXAMPLE_DATA. Nothing here touches the network.
+ */
+
+/** null: not going; "discord": tapped Going in the post; "app": tapped I'm going in the app. */
+export type DemoJoin = null | "discord" | "app";
+export type DemoAction = "discord-going" | "app-going" | "leave";
+export type DemoPerson = { name: string; requests: number; isYou: boolean; viaDiscord: boolean };
+
+const DEMO_DATA: RenderData = {
+  ...EXAMPLE_DATA,
+  event: { ...EXAMPLE_DATA.event, format: "cc" },
+  going: [
+    { name: "Riley", requests: 0 },
+    { name: "Sam", requests: 0 },
+    { name: "Alex", requests: 0 },
+    { name: "Jordan", requests: 1 },
+    { name: "Casey", requests: 1 },
+    { name: "Morgan", requests: 0 },
+  ],
+  not_going: [],
+  open_requests: [
+    { card: "Snatch (Red)", pitch: 1, remaining: 2, requester: "Jordan" },
+    { card: "Pummel (Red)", pitch: 1, remaining: 2, requester: "Casey" },
+  ],
+  open_count: 2,
+  request_count: 2,
+  poll: null,
+};
+
+/** The demo event and store, for the app side. */
+export const DEMO_EVENT = { label: DEMO_DATA.event.label, startsAt: DEMO_DATA.event.starts_at, store: DEMO_DATA.store };
+
+/**
+ * Going from either side adds "You" once (a second Going changes nothing, like the real bot);
+ * Not going, or tapping You're going in the app, takes you off.
+ */
+export function demoReduce(join: DemoJoin, action: DemoAction): DemoJoin {
+  if (action === "leave") return null;
+  if (join) return join;
+  return action === "discord-going" ? "discord" : "app";
+}
+
+/** Everyone going, in join order: "You" last. */
+export function demoPeople(join: DemoJoin): DemoPerson[] {
+  const people = DEMO_DATA.going.map((p) => ({ ...p, isYou: false, viaDiscord: false }));
+  if (join) people.push({ name: "You", requests: 0, isYou: true, viaDiscord: join === "discord" });
+  return people;
+}
+
+/** The ArmoryBot post for this state, from the bot's own renderer. */
+export function demoPost(join: DemoJoin): MessageData {
+  const going = demoPeople(join).map(({ name, requests }) => ({ name, requests }));
+  return renderEventPost({ ...DEMO_DATA, going }, { appUrl: "https://armorypal.com", now: EXAMPLE_NOW });
+}
+
+/** The line under the post (read out by screen readers when it changes). */
+export function demoCaption(join: DemoJoin): string {
+  if (join === "discord") return "You tapped Going in Discord, and the app has you on the list.";
+  if (join === "app") return "You signed up in the app, and the Discord post has you on the list.";
+  return "Try it: tap Going on either side and watch the other one.";
+}

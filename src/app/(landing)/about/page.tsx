@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CoverageChip } from "@/components/coverage-chip";
 import { FanNotice } from "@/components/fan-notice";
+import { SyncDemo } from "@/components/landing/sync-demo";
 import { PitchDot } from "@/components/pitch-dot";
 import { StorefrontIcon } from "@/components/store-link";
 import { armoryBotInviteUrl, ARMORYBOT_GUIDE_PATH } from "@/lib/armorybot";
@@ -50,6 +51,8 @@ export default function LandingPage() {
           </div>
         </section>
 
+        <SyncDemo />
+
         <section id="borrow" aria-labelledby="borrow-title" className={SECTION}>
           <h2 id="borrow-title" className="pb-3 text-heading-05">
             How to borrow cards on ArmoryPal
@@ -90,8 +93,8 @@ export default function LandingPage() {
         </section>
       </main>
 
-      <section id="bot" aria-labelledby="bot-title" className="band mt-16 scroll-mt-16 px-4 py-12 md:mt-24 md:py-20">
-        <div className="mx-auto grid max-w-landing gap-x-20 gap-y-12 md:grid-cols-2">
+      <section id="bot" aria-labelledby="bot-title" className="band mt-16 scroll-mt-16 py-12 md:mt-24 md:py-20">
+        <div className={`${CONTAINER} grid gap-x-20 gap-y-12 md:grid-cols-2`}>
           <div className="space-y-6">
             <h2 id="bot-title" className="text-heading-05 text-balance">
               ArmoryBot runs the sign-up post for you

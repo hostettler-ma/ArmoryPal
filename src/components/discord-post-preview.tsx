@@ -1,3 +1,4 @@
+import { parseButtonId, type ButtonAction } from "../../supabase/functions/_shared/custom-id.ts";
 import type { MessageData } from "../../supabase/functions/_shared/discord-types.ts";
 import { discordInline, type Inline } from "@/lib/discord-preview";
 
@@ -28,9 +29,23 @@ const BUTTON_STYLE: Record<number, string> = {
 
 /**
  * A picture of an ArmoryBot post in a Discord channel, drawn from the bot's own message
- * data (renderEventPost). Illustration only: links and buttons don't do anything.
+ * data (renderEventPost). Links never do anything. Without `onButton` the buttons are
+ * pictures too (/discord-bot); with it, the post's own buttons (Going, Not going) are real
+ * <button>s that report their action (the landing page's sync demo).
  */
-export function DiscordPostPreview({ message, timeZone, now, caption }: { message: MessageData; timeZone: string; now: Date; caption: string }) {
+export function DiscordPostPreview({
+  message,
+  timeZone,
+  now,
+  caption,
+  onButton,
+}: {
+  message: MessageData;
+  timeZone: string;
+  now: Date;
+  caption?: string;
+  onButton?: (action: ButtonAction) => void;
+}) {
   const embed = message.embeds?.[0];
   if (!embed) return null;
   const rich = (text: string) => <Rich text={text} timeZone={timeZone} now={now} />;
@@ -63,20 +78,33 @@ export function DiscordPostPreview({ message, timeZone, now, caption }: { messag
         <div className="space-y-2 pt-2">
           {message.components?.map((row, i) => (
             <div key={i} className="flex flex-wrap gap-2">
-              {row.components.map((b) => (
-                <span
-                  key={b.label}
-                  className={`inline-flex min-h-control-sm items-center rounded-control px-3 text-heading-01 ${BUTTON_STYLE[b.style] ?? BUTTON_STYLE[5]}`}
-                >
-                  {b.label}
-                  {b.style === 5 && <span aria-hidden> {"↗︎"}</span>}
-                </span>
-              ))}
+              {row.components.map((b) => {
+                const style = BUTTON_STYLE[b.style] ?? BUTTON_STYLE[5];
+                const action = onButton && !b.disabled ? parseButtonId(b.custom_id)?.action : undefined;
+                if (action) {
+                  return (
+                    <button
+                      key={b.label}
+                      type="button"
+                      onClick={() => onButton?.(action)}
+                      className={`interactive inline-flex min-h-control-lg items-center rounded-control px-4 text-heading-01 ${style}`}
+                    >
+                      {b.label}
+                    </button>
+                  );
+                }
+                return (
+                  <span key={b.label} className={`inline-flex min-h-control-sm items-center rounded-control px-3 text-heading-01 ${style}`}>
+                    {b.label}
+                    {b.style === 5 && <span aria-hidden> {"↗︎"}</span>}
+                  </span>
+                );
+              })}
             </div>
           ))}
         </div>
       </div>
-      <figcaption className="text-helper text-muted">{caption}</figcaption>
+      {caption && <figcaption className="text-helper text-muted">{caption}</figcaption>}
     </figure>
   );
 }
