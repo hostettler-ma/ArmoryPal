@@ -2,8 +2,11 @@ import { expect, test } from "../support/fixtures";
 import { admin } from "../support/supabase";
 
 test.describe("signing in", () => {
-  test("signed-out visitors are sent to the login page", async ({ page }) => {
+  test("signed-out visitors see the landing page at /, and sign in on the login page", async ({ page }) => {
     await page.goto("/");
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page.getByRole("heading", { level: 1, name: "Actually play your new Brew" })).toBeVisible();
+    await page.getByRole("link", { name: "Sign in" }).first().click();
     await expect(page).toHaveURL(/\/login$/);
     await expect(page.getByRole("heading", { name: "ArmoryPal" })).toBeVisible();
     // A link once the direct Discord URL is ready (so phones can open the Discord app), a button before.
