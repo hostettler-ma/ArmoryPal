@@ -42,9 +42,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    // The font variables go on <html>: --font-sans (globals.css) is resolved on :root, so set
+    // on <body> they were undefined there and every page fell back to the system font.
+    <html lang="en" className={`${geistSans.variable} ${cinzel.variable}`}>
       {/* Each layout or page picks its width: <PageColumn> for the app, the landing layout for "/". */}
-      <body className={`${geistSans.variable} ${cinzel.variable} antialiased`}>{children}</body>
+      <body className="antialiased">{children}</body>
     </html>
   );
 }
