@@ -172,6 +172,9 @@
   --spacing-icon-md: 1.25rem;
   --spacing-icon-lg: 1.5rem;
 
+  /* Content widths: max-w-lg (the app's column) and max-w-landing (the landing page, 1120px). */
+  --container-landing: 70rem;
+
   /* Radii: controls, and containers (cards, sheets). rounded-full only for circles and pills. */
   --radius-control: 0.75rem;
   --radius-container: 1rem;

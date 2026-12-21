@@ -60,7 +60,7 @@ const FEATURES: { title: string; body: string; shot: StaticImageData; alt: strin
 export default function AboutPage() {
   return (
     <>
-      <main className="space-y-10 pb-6">
+      <main className="mx-auto max-w-lg space-y-10 px-4 pt-4 pb-6">
         <header className="space-y-3">
           <h1 className="text-heading-04">Welcome to ArmoryPal</h1>
           <p className="text-body text-muted">
